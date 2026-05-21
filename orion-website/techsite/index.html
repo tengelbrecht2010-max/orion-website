@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ORION | Next-Gen Software Solutions</title>
+  <meta name="description" content="ORION — Enterprise software, AI-powered tools, and cloud infrastructure that scales with your business. Book a demo, explore products, and connect with our team."/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-content">
+    <div class="loader-logo">ORION</div>
+    <div class="loader-progress">
+      <div class="loader-bar-bg"><div class="loader-bar-fill" id="loaderFill"></div></div>
+      <span class="loader-pct" id="loaderPct">0%</span>
+    </div>
+    <div class="loader-sub" id="loaderSub">Booting systems...</div>
+  </div>
+  <canvas id="loaderCanvas"></canvas>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a class="nav-logo" href="#">⬡ ORION</a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#" class="nav-signin">Sign In</a>
+    <button class="btn-primary" id="navDemoBtn">Book a Demo</button>
+  </div>
+  <button class="nav-burger" id="navBurger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#products" class="mm-link">Products</a>
+  <a href="#pricing" class="mm-link">Pricing</a>
+  <a href="#about" class="mm-link">About</a>
+  <a href="#contact" class="mm-link">Contact</a>
+  <button class="btn-primary mm-cta" id="mmDemoBtn">Book a Demo</button>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="eyebrow-dot"></span>
+      <span class="mono">v4.2.0 — Now with AI-Powered Analytics</span>
+    </div>
+    <h1 class="hero-title">
+      <div class="title-line">Software that</div>
+      <div class="title-line title-line--accent">thinks ahead.</div>
+    </h1>
+    <p class="hero-desc">ORION builds enterprise-grade cloud software, AI infrastructure, and developer tools that power the next generation of digital businesses.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary btn-lg" id="heroDemoBtn">Book a Free Demo</button>
+      <button class="btn-ghost btn-lg" id="heroWatchBtn">▶ Watch 2-min Intro</button>
+    </div>
+    <div class="hero-trust">
+      <span class="mono trust-label">Trusted by teams at</span>
+      <div class="trust-logos">
+        <span>Stripe</span><span>Vercel</span><span>Linear</span><span>Notion</span><span>Figma</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-3d-label">
+    <span class="mono">LIVE 3D ENGINE</span>
+    <span class="pulse-dot"></span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span class="mono">CLOUD NATIVE</span><span class="sep">///</span>
+    <span class="mono">AI-POWERED</span><span class="sep">///</span>
+    <span class="mono">ZERO DOWNTIME</span><span class="sep">///</span>
+    <span class="mono">OPEN SOURCE</span><span class="sep">///</span>
+    <span class="mono">ENTERPRISE READY</span><span class="sep">///</span>
+    <span class="mono">SOC 2 CERTIFIED</span><span class="sep">///</span>
+    <span class="mono">CLOUD NATIVE</span><span class="sep">///</span>
+    <span class="mono">AI-POWERED</span><span class="sep">///</span>
+    <span class="mono">ZERO DOWNTIME</span><span class="sep">///</span>
+    <span class="mono">OPEN SOURCE</span><span class="sep">///</span>
+    <span class="mono">ENTERPRISE READY</span><span class="sep">///</span>
+    <span class="mono">SOC 2 CERTIFIED</span><span class="sep">///</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<section class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num mono" data-target="50000">0</div>
+        <div class="stat-label">Active Users</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num mono" data-target="99.99">0</div>
+        <div class="stat-label">% Uptime SLA</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num mono" data-target="200">0</div>
+        <div class="stat-label">ms Avg. Response</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num mono" data-target="1400">0</div>
+        <div class="stat-label">GitHub Stars</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag mono">// products</span>
+      <h2 class="section-title">Built for <span class="accent">builders.</span></h2>
+      <p class="section-sub">A complete platform — from infrastructure to interfaces.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card product-card--large" data-tilt>
+        <div class="product-card-glow"></div>
+        <div class="product-tag mono">Core</div>
+        <div class="product-icon-wrap">
+          <div class="product-icon-3d" id="icon3d-1"></div>
+        </div>
+        <h3>ORION Cloud</h3>
+        <p>Infinitely scalable cloud infrastructure with auto-failover, edge caching, and real-time observability built in.</p>
+        <ul class="product-specs">
+          <li><span class="mono">→</span> Multi-region deployment</li>
+          <li><span class="mono">→</span> Auto-scaling pods</li>
+          <li><span class="mono">→</span> 200+ API integrations</li>
+        </ul>
+        <a href="#" class="product-link mono">Explore Cloud →</a>
+      </div>
+
+      <div class="product-card" data-tilt>
+        <div class="product-card-glow"></div>
+        <div class="product-tag mono">AI</div>
+        <h3>ORION AI</h3>
+        <p>Embed production-ready machine learning models into your product in minutes, not months.</p>
+        <ul class="product-specs">
+          <li><span class="mono">→</span> Pre-trained model library</li>
+          <li><span class="mono">→</span> Real-time inference</li>
+          <li><span class="mono">→</span> Privacy-first architecture</li>
+        </ul>
+        <a href="#" class="product-link mono">Explore AI →</a>
+      </div>
+
+      <div class="product-card" data-tilt>
+        <div class="product-card-glow"></div>
+        <div class="product-tag mono">Dev</div>
+        <h3>ORION SDK</h3>
+        <p>Powerful developer toolkit with CLI, type-safe client libraries for 12 languages, and instant hot-reload previews.</p>
+        <ul class="product-specs">
+          <li><span class="mono">→</span> TypeScript / Python / Go</li>
+          <li><span class="mono">→</span> Local dev environment</li>
+          <li><span class="mono">→</span> Webhook simulator</li>
+        </ul>
+        <a href="#" class="product-link mono">Explore SDK →</a>
+      </div>
+
+      <div class="product-card" data-tilt>
+        <div class="product-card-glow"></div>
+        <div class="product-tag mono">Analytics</div>
+        <h3>ORION Insights</h3>
+        <p>Full-stack analytics with AI-powered anomaly detection, funnel analysis, and custom dashboards.</p>
+        <ul class="product-specs">
+          <li><span class="mono">→</span> Real-time event tracking</li>
+          <li><span class="mono">→</span> Cohort analysis</li>
+          <li><span class="mono">→</span> AI trend detection</li>
+        </ul>
+        <a href="#" class="product-link mono">Explore Insights →</a>
+      </div>
+
+      <div class="product-card product-card--cta" data-tilt>
+        <div class="product-cta-text">
+          <span class="mono">Custom solution?</span>
+          <h3>Let's architect it together.</h3>
+          <button class="btn-primary" id="productDemoBtn">Talk to Engineering</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CODE DEMO STRIP -->
+<section class="code-demo">
+  <div class="container">
+    <div class="code-demo-grid">
+      <div class="code-demo-text">
+        <span class="section-tag mono">// developer first</span>
+        <h2 class="section-title">Ship in <span class="accent">minutes.</span></h2>
+        <p>Integrate ORION into any stack with our idiomatic SDKs. Three lines to get started. Full control when you need it.</p>
+        <div class="lang-tabs">
+          <button class="lang-tab active" data-lang="ts">TypeScript</button>
+          <button class="lang-tab" data-lang="py">Python</button>
+          <button class="lang-tab" data-lang="go">Go</button>
+        </div>
+      </div>
+      <div class="code-window">
+        <div class="code-titlebar">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <span class="mono code-filename" id="codeFilename">index.ts</span>
+          <button class="code-copy" id="codeCopy">Copy</button>
+        </div>
+        <pre class="code-block" id="codeBlock"><code id="codeContent"></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <canvas id="aboutCanvas"></canvas>
+        <div class="about-card-float about-card-1">
+          <span class="mono">12yr</span> in enterprise tech
+        </div>
+        <div class="about-card-float about-card-2">
+          <span class="mono">SOC 2</span> Type II Certified
+        </div>
+      </div>
+      <div class="about-text">
+        <span class="section-tag mono">// about orion</span>
+        <h2 class="section-title">We build <span class="accent">differently.</span></h2>
+        <p>Founded by engineers who were frustrated with the complexity of modern cloud platforms, ORION is built on a single principle: powerful software doesn't have to be complicated.</p>
+        <p>Today, over 50,000 developers and 2,000+ companies use ORION to power their most critical systems — from seed-stage startups to Fortune 500 enterprises.</p>
+        <div class="about-values">
+          <div class="value-item"><span class="mono value-num">01</span> Developer Experience First</div>
+          <div class="value-item"><span class="mono value-num">02</span> Radical Transparency</div>
+          <div class="value-item"><span class="mono value-num">03</span> Security by Default</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag mono">// pricing</span>
+      <h2 class="section-title">No surprises. <span class="accent">Ever.</span></h2>
+      <p class="section-sub">Start free. Scale seamlessly. Only pay for what you use.</p>
+    </div>
+    <div class="billing-toggle">
+      <span class="billing-opt active" id="monthlyLabel">Monthly</span>
+      <label class="toggle-switch">
+        <input type="checkbox" id="billingToggle"/>
+        <span class="toggle-slider"></span>
+      </label>
+      <span class="billing-opt" id="annualLabel">Annual <span class="save-chip">20% off</span></span>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="plan-header">
+          <div class="plan-name mono">free</div>
+          <div class="plan-price"><span class="price-amt" data-monthly="0" data-annual="0">$0</span><span class="price-per">/mo</span></div>
+        </div>
+        <div class="plan-desc">Perfect for side projects, prototypes, and exploration.</div>
+        <ul class="plan-features">
+          <li>✓ 3 Projects</li>
+          <li>✓ 10k API calls/day</li>
+          <li>✓ Community support</li>
+          <li>✓ ORION SDK access</li>
+          <li class="off">✗ Custom domains</li>
+          <li class="off">✗ SLA guarantee</li>
+        </ul>
+        <button class="btn-outline" data-plan="Free">Start Free</button>
+      </div>
+      <div class="pricing-card pricing-card--featured">
+        <div class="plan-badge mono">Most Popular</div>
+        <div class="plan-header">
+          <div class="plan-name mono">pro</div>
+          <div class="plan-price"><span class="price-amt" data-monthly="$79" data-annual="$63">$79</span><span class="price-per">/mo</span></div>
+        </div>
+        <div class="plan-desc">For professional teams shipping production applications.</div>
+        <ul class="plan-features">
+          <li>✓ Unlimited Projects</li>
+          <li>✓ 5M API calls/day</li>
+          <li>✓ Priority email support</li>
+          <li>✓ Custom domains</li>
+          <li>✓ 99.9% SLA</li>
+          <li class="off">✗ Dedicated infrastructure</li>
+        </ul>
+        <button class="btn-primary" data-plan="Pro">Get Pro</button>
+      </div>
+      <div class="pricing-card">
+        <div class="plan-header">
+          <div class="plan-name mono">enterprise</div>
+          <div class="plan-price"><span class="price-amt" data-monthly="Custom" data-annual="Custom">Custom</span></div>
+        </div>
+        <div class="plan-desc">For large organizations with advanced security and compliance needs.</div>
+        <ul class="plan-features">
+          <li>✓ Unlimited everything</li>
+          <li>✓ Dedicated infrastructure</li>
+          <li>✓ 24/7 phone & Slack support</li>
+          <li>✓ SOC 2 / HIPAA / GDPR</li>
+          <li>✓ 99.99% SLA</li>
+          <li>✓ Custom contracts & MSA</li>
+        </ul>
+        <button class="btn-outline" data-plan="Enterprise" id="enterpriseBtn">Talk to Sales</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag mono">// what teams say</span>
+      <h2 class="section-title">Loved by <span class="accent">engineers.</span></h2>
+    </div>
+    <div class="testimonials-track" id="testimonialsTrack">
+      <div class="testi-card">
+        <div class="testi-rating mono">★★★★★</div>
+        <p>"We migrated our entire infrastructure to ORION in 48 hours. The SDK made it shockingly painless. Our team actually enjoys our deployment pipeline now."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">JS</div>
+          <div><strong>James Sullivan</strong><br><span class="mono">Staff Eng. @ Vercel</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-rating mono">★★★★★</div>
+        <p>"ORION AI cut our model deployment time from 3 weeks to 2 days. The inference latency is insane. Nothing else comes close at this price point."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">PR</div>
+          <div><strong>Priya Rajan</strong><br><span class="mono">CTO @ Synapse Labs</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-rating mono">★★★★★</div>
+        <p>"The dashboard is genuinely beautiful. We use Insights every morning for our standup. It's replaced three separate analytics tools for us."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">MO</div>
+          <div><strong>Maya Okafor</strong><br><span class="mono">Head of Product @ Linear</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-rating mono">★★★★★</div>
+        <p>"We're HIPAA-compliant on ORION Enterprise. The security team was extremely thorough and responsive throughout our compliance review."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">DK</div>
+          <div><strong>Dr. David Kim</strong><br><span class="mono">CTO @ MedFlow Health</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-nav">
+      <button class="testi-arrow" id="testiPrev">←</button>
+      <div class="testi-dots" id="testiDots"></div>
+      <button class="testi-arrow" id="testiNext">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <span class="section-tag mono">// get in touch</span>
+        <h2 class="section-title">Start a <span class="accent">conversation.</span></h2>
+        <p>Our team responds to every inquiry within 4 business hours. Enterprise questions get a dedicated solutions engineer.</p>
+        <div class="contact-channels">
+          <div class="channel">
+            <span class="mono channel-label">SALES</span>
+            <a href="mailto:sales@orion.dev">sales@orion.dev</a>
+          </div>
+          <div class="channel">
+            <span class="mono channel-label">SUPPORT</span>
+            <a href="mailto:support@orion.dev">support@orion.dev</a>
+          </div>
+          <div class="channel">
+            <span class="mono channel-label">PHONE</span>
+            <a href="tel:+15550001234">+1 (555) 000-1234</a>
+          </div>
+        </div>
+        <div class="office-locations">
+          <span class="mono">Offices:</span>
+          <div class="offices">
+            <span>San Francisco</span>
+            <span>New York</span>
+            <span>London</span>
+            <span>Singapore</span>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="mono">name_</label>
+            <input type="text" name="name" placeholder="Your name" required/>
+          </div>
+          <div class="form-group">
+            <label class="mono">email_</label>
+            <input type="email" name="email" placeholder="you@company.com" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="mono">company_</label>
+          <input type="text" name="company" placeholder="Your company"/>
+        </div>
+        <div class="form-group">
+          <label class="mono">inquiry_type_</label>
+          <select name="type">
+            <option value="">Select...</option>
+            <option>Sales / Demo Request</option>
+            <option>Technical Support</option>
+            <option>Partnership</option>
+            <option>Press / Media</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="mono">message_</label>
+          <textarea name="message" rows="4" placeholder="Tell us what you're building..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary btn-full">Send Message →</button>
+        <div class="form-success" id="formSuccess">
+          <span class="mono">✓ Message received.</span> We'll get back to you within 4 hours.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">⬡ ORION</div>
+        <p>Enterprise software infrastructure for the modern web.</p>
+        <div class="footer-social">
+          <a href="#" class="mono">GH</a>
+          <a href="#" class="mono">TW</a>
+          <a href="#" class="mono">IN</a>
+          <a href="#" class="mono">YT</a>
+        </div>
+      </div>
+      <div class="footer-nav-grid">
+        <div>
+          <h5 class="mono">Product</h5>
+          <ul>
+            <li><a href="#">ORION Cloud</a></li>
+            <li><a href="#">ORION AI</a></li>
+            <li><a href="#">ORION SDK</a></li>
+            <li><a href="#">ORION Insights</a></li>
+            <li><a href="#">Changelog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="mono">Developers</h5>
+          <ul>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">API Reference</a></li>
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">Status Page</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="mono">Company</h5>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="mono">Legal</h5>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Security</a></li>
+            <li><a href="#">Compliance</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="mono">© 2025 ORION Inc. All rights reserved.</span>
+      <span class="mono status-chip"><span class="status-dot"></span>All systems operational</span>
+    </div>
+  </div>
+</footer>
+
+<!-- BOOK DEMO MODAL -->
+<div class="modal-overlay" id="demoModal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-inner" id="modalInner">
+      <!-- Step 1: Demo Type -->
+      <div class="modal-step active" id="mStep1">
+        <h3 class="mono">book_demo()</h3>
+        <p>What would you like to explore?</p>
+        <div class="demo-options">
+          <button class="demo-opt" data-type="Product Walkthrough (30 min)">
+            <span class="opt-tag mono">30min</span>
+            <strong>Product Walkthrough</strong>
+            <span>See ORION Cloud & AI in action</span>
+          </button>
+          <button class="demo-opt" data-type="Technical Deep Dive (60 min)">
+            <span class="opt-tag mono">60min</span>
+            <strong>Technical Deep Dive</strong>
+            <span>Architecture & integration review</span>
+          </button>
+          <button class="demo-opt" data-type="Enterprise Evaluation (90 min)">
+            <span class="opt-tag mono">90min</span>
+            <strong>Enterprise Evaluation</strong>
+            <span>Security, compliance & custom pricing</span>
+          </button>
+        </div>
+      </div>
+      <!-- Step 2: Date -->
+      <div class="modal-step" id="mStep2">
+        <h3 class="mono">select_date()</h3>
+        <div class="cal-nav">
+          <button id="calPrev">←</button>
+          <span id="calMonthLabel" class="mono"></span>
+          <button id="calNext">→</button>
+        </div>
+        <div class="calendar-grid" id="calGrid"></div>
+      </div>
+      <!-- Step 3: Time -->
+      <div class="modal-step" id="mStep3">
+        <h3 class="mono">select_time()</h3>
+        <p id="chosenDateLabel" class="mono chosen-date"></p>
+        <div class="time-grid" id="timeGrid"></div>
+      </div>
+      <!-- Step 4: Info -->
+      <div class="modal-step" id="mStep4">
+        <h3 class="mono">your_details()</h3>
+        <div class="form-group"><label class="mono">name_</label><input type="text" id="bkName" placeholder="Your full name"/></div>
+        <div class="form-group"><label class="mono">email_</label><input type="email" id="bkEmail" placeholder="you@company.com"/></div>
+        <div class="form-group"><label class="mono">company_</label><input type="text" id="bkCompany" placeholder="Company name"/></div>
+        <div class="form-group"><label class="mono">role_</label>
+          <select id="bkRole">
+            <option value="">Select your role...</option>
+            <option>Engineer / Developer</option>
+            <option>CTO / VP Engineering</option>
+            <option>Product Manager</option>
+            <option>Founder / CEO</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <button class="btn-primary btn-full" id="confirmDemo">Confirm Demo →</button>
+      </div>
+      <!-- Step 5: Confirmed -->
+      <div class="modal-step" id="mStep5">
+        <div class="confirmed-wrap">
+          <div class="confirmed-check">✓</div>
+          <h3 class="mono">demo_confirmed()</h3>
+          <p id="confirmedMsg"></p>
+          <p class="mono confirmed-note">Calendar invite + Zoom link sent to your email.</p>
+          <button class="btn-ghost" id="closeConfirmed">Close</button>
+        </div>
+      </div>
+    </div>
+    <!-- Progress -->
+    <div class="modal-progress" id="modalProgress">
+      <div class="prog-step active" data-step="1"><span class="mono">01</span> Type</div>
+      <div class="prog-step" data-step="2"><span class="mono">02</span> Date</div>
+      <div class="prog-step" data-step="3"><span class="mono">03</span> Time</div>
+      <div class="prog-step" data-step="4"><span class="mono">04</span> Info</div>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div class="modal-overlay" id="videoModal">
+  <div class="video-modal-inner">
+    <button class="modal-close" id="videoClose">✕</button>
+    <div class="video-placeholder">
+      <div class="video-play-icon">▶</div>
+      <p class="mono">Demo video would play here.</p>
+      <p>Connect a YouTube embed or video file to activate.</p>
+    </div>
+  </div>
+</div>
+
+<!-- LIVE CHAT -->
+<div class="chat-widget" id="chatWidget">
+  <button class="chat-fab" id="chatToggle" aria-label="Open chat">
+    <svg class="chat-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <svg class="chat-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    <span class="chat-unread" id="chatUnread">1</span>
+  </button>
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-header">
+      <div class="chat-header-left">
+        <div class="chat-avatar">O</div>
+        <div class="chat-header-info">
+          <strong>ORION Support</strong>
+          <span><span class="online-dot"></span> Online · Typically replies in minutes</span>
+        </div>
+      </div>
+      <button class="chat-header-close" id="chatHeaderClose">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-date-divider mono">Today</div>
+      <div class="chat-msg bot">
+        <div class="msg-content">
+          <div class="msg-bubble">Hey 👋 Welcome to ORION! I'm here to help you get started, answer questions, or connect you with our team.</div>
+          <div class="msg-time mono">Just now</div>
+        </div>
+      </div>
+      <div class="chat-quick-replies" id="chatQuickReplies">
+        <button class="qr-btn" data-reply="Tell me about ORION Cloud">ORION Cloud</button>
+        <button class="qr-btn" data-reply="How does pricing work?">Pricing</button>
+        <button class="qr-btn" data-reply="I want to book a demo">Book a Demo</button>
+        <button class="qr-btn" data-reply="I need technical support">Support</button>
+      </div>
+    </div>
+    <div class="chat-footer">
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Message ORION..." autocomplete="off"/>
+        <button class="chat-send" id="chatSend" aria-label="Send message">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+      <div class="chat-branding mono">Powered by ORION AI</div>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
